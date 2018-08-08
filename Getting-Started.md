@@ -3,7 +3,7 @@ Welocme to elastix-api repository, this project cover some important functions o
 
 ### Project contains two main classes:
 1. Asterisk (Telephony Framework).
-2. Elastix (FreePBX, Web Control of Asterisk).
+2. Elastix (FreePBX, Web Control Panel of Asterisk).
 
 ### Tutorial Implementations:
 In this api tutorial we are using **GET/POST/HEAD** methods to manipulate with Asterisk/Elastix using many methods `elastix nd asterisk commands` and also we connect with mysql database to make some modification.
