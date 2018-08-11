@@ -89,6 +89,63 @@ This response is username & password encoded as base64 after decode will get use
 **Response:** application/json
 
 The response will contain all status information about extensions and siptrunk of PBX, this function is useful to check if online/offline for internal IP Phone devices.
+```json
+[{
+    "Event": "PeerEntry",
+    "Channeltype": "SIP",
+    "ObjectName": "100",
+    "ChanObjectType": "peer",
+    "IPaddress": "81.214.133.126",
+    "IPport": "1025",
+    "Dynamic": "yes",
+    "AutoForcerport": "no",
+    "Forcerport": "no",
+    "AutoComedia": "no",
+    "Comedia": "no",
+    "VideoSupport": "no",
+    "TextSupport": "no",
+    "ACL": "yes",
+    "Status": "OK (89 ms)",
+    "RealtimeDevice": "no",
+    "Description": ""
+}, {
+    "Event": "PeerEntry",
+    "Channeltype": "SIP",
+    "ObjectName": "101",
+    "ChanObjectType": "peer",
+    "IPaddress": "81.214.133.126",
+    "IPport": "5062",
+    "Dynamic": "yes",
+    "AutoForcerport": "no",
+    "Forcerport": "no",
+    "AutoComedia": "no",
+    "Comedia": "no",
+    "VideoSupport": "no",
+    "TextSupport": "no",
+    "ACL": "yes",
+    "Status": "OK (241 ms)",
+    "RealtimeDevice": "no",
+    "Description": ""
+}, {
+    "Event": "PeerEntry",
+    "Channeltype": "SIP",
+    "ObjectName": "900000000000",
+    "ChanObjectType": "peer",
+    "IPaddress": "85.111.18.68",
+    "IPport": "5060",
+    "Dynamic": "no",
+    "AutoForcerport": "no",
+    "Forcerport": "no",
+    "AutoComedia": "no",
+    "Comedia": "no",
+    "VideoSupport": "no",
+    "TextSupport": "no",
+    "ACL": "no",
+    "Status": "OK (5 ms)",
+    "RealtimeDevice": "no",
+    "Description": ""
+}]
+```
 
 ## Get SIP Extensions
 **HTTP Method:** POST<br>
@@ -98,6 +155,79 @@ The response will contain all status information about extensions and siptrunk o
 **Response:** application/json
 
 The response will contain SIP Extensions profile informations including users name username and password for every connected device in PBX, it is useful to check profile info.
+```json
+{
+    "100": {
+        "deny": "0.0.0.0\/0.0.0.0",
+        "secret": "strongpassword",
+        "dtmfmode": "rfc2833",
+        "canreinvite": "no",
+        "context": "from-internal",
+        "host": "dynamic",
+        "trustrpid": "yes",
+        "sendrpid": "no",
+        "type": "friend",
+        "nat": "no",
+        "port": "5060",
+        "qualify": "yes",
+        "qualifyfreq": "60",
+        "transport": "udp",
+        "avpf": "no",
+        "icesupport": "no",
+        "encryption": "no",
+        "callgroup": "",
+        "pickupgroup": "",
+        "dial": "SIP\/100",
+        "mailbox": "100@device",
+        "permit": "0.0.0.0\/0.0.0.0",
+        "callerid": "Lowis <100>",
+        "callcounter": "yes",
+        "faxdetect": "no"
+    },
+    "101": {
+        "deny": "0.0.0.0\/0.0.0.0",
+        "secret": "strongpassword",
+        "dtmfmode": "rfc2833",
+        "canreinvite": "no",
+        "context": "from-internal",
+        "host": "dynamic",
+        "trustrpid": "yes",
+        "sendrpid": "no",
+        "type": "friend",
+        "nat": "no",
+        "port": "5060",
+        "qualify": "yes",
+        "qualifyfreq": "60",
+        "transport": "udp",
+        "avpf": "no",
+        "icesupport": "no",
+        "encryption": "no",
+        "callgroup": "",
+        "pickupgroup": "",
+        "dial": "SIP\/101",
+        "mailbox": "101@device",
+        "permit": "0.0.0.0\/0.0.0.0",
+        "callerid": "John <101>",
+        "callcounter": "yes",
+        "faxdetect": "no"
+    },
+    "900000000000": {
+        "disallow": "all",
+        "username": "900000000000",
+        "type": "peer",
+        "qualify": "yes",
+        "secret": "Pa1Si2Fi3K",
+        "nat": "auto",
+        "insecure": "port,invite",
+        "host": "85.111.18.68",
+        "fromuser": "900000000000",
+        "fromdomain": "85.111.18.68",
+        "dtmfmode": "rfc2833",
+        "allow": "alaw",
+        "context": "from-trunk-sip-900000000000"
+    }
+}
+```
 
 ## Check System Resources
 **HTTP Method:** POST<br>
@@ -128,6 +258,106 @@ fieldpattern    : 	<any>
 status 		: 	ALL, ANSWERED, BUSY, FAILED, NO ANSWER
 limit 		: 	100 <integer>
 recordings 	: 	all, only, without
+```
+The response example will be:
+```json
+[{
+    "calldate": "2015-12-05 10:07:05",
+    "clid": "\"02164440375\" <02164440375>",
+    "src": "02164440375",
+    "dst": "s",
+    "dcontext": "ivr-4",
+    "channel": "SIP\/902167080000-00000031",
+    "dstchannel": "",
+    "lastapp": "WaitExten",
+    "lastdata": "10,",
+    "duration": "41",
+    "billsec": "41",
+    "disposition": "ANSWERED",
+    "amaflags": "3",
+    "accountcode": "",
+    "uniqueid": "1449302825.65",
+    "userfield": "",
+    "recordingfile": "",
+    "cnum": "",
+    "cnam": "",
+    "outbound_cnum": "",
+    "outbound_cnam": "",
+    "dst_cnam": "",
+    "did": "902167080000"
+}, {
+    "calldate": "2015-12-05 15:26:49",
+    "clid": "\"05396830428\" <05396830428>",
+    "src": "05396830428",
+    "dst": "101",
+    "dcontext": "from-did-direct",
+    "channel": "SIP\/902167080000-00000032",
+    "dstchannel": "SIP\/101-00000033",
+    "lastapp": "Dial",
+    "lastdata": "SIP\/101,,tr",
+    "duration": "53",
+    "billsec": "26",
+    "disposition": "ANSWERED",
+    "amaflags": "3",
+    "accountcode": "",
+    "uniqueid": "1449322009.66",
+    "userfield": "",
+    "recordingfile": "exten-101-05396830428-20151205-152659-1449322009.66.wav",
+    "cnum": "05396830428",
+    "cnam": "05396830428",
+    "outbound_cnum": "",
+    "outbound_cnam": "",
+    "dst_cnam": "",
+    "did": "902167080000"
+}, {
+    "calldate": "2015-12-05 19:57:13",
+    "clid": "\"05075478515\" <05075478515>",
+    "src": "05075478515",
+    "dst": "s",
+    "dcontext": "ivr-4",
+    "channel": "SIP\/902167080000-00000034",
+    "dstchannel": "",
+    "lastapp": "BackGround",
+    "lastdata": "custom\/giris_santral",
+    "duration": "7",
+    "billsec": "7",
+    "disposition": "ANSWERED",
+    "amaflags": "3",
+    "accountcode": "",
+    "uniqueid": "1449338233.68",
+    "userfield": "",
+    "recordingfile": "",
+    "cnum": "",
+    "cnam": "",
+    "outbound_cnum": "",
+    "outbound_cnam": "",
+    "dst_cnam": "",
+    "did": "902167080000"
+}, {
+    "calldate": "2015-12-07 14:18:20",
+    "clid": "\"05512434552\" <05512434552>",
+    "src": "05512434552",
+    "dst": "100",
+    "dcontext": "from-internal",
+    "channel": "Local\/100@from-queue-00000008;2",
+    "dstchannel": "SIP\/100-00000036",
+    "lastapp": "Dial",
+    "lastdata": "SIP\/100,,trM(auto-blkvm)",
+    "duration": "10",
+    "billsec": "0",
+    "disposition": "NO ANSWER",
+    "amaflags": "3",
+    "accountcode": "",
+    "uniqueid": "1449490700.71",
+    "userfield": "",
+    "recordingfile": "",
+    "cnum": "05512434552",
+    "cnam": "05512434552",
+    "outbound_cnum": "",
+    "outbound_cnam": "",
+    "dst_cnam": "",
+    "did": ""
+}]
 ```
 
 ## Get *.wav files
