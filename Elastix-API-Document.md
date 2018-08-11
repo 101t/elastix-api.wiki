@@ -95,7 +95,7 @@ The response will contain all status information about extensions and siptrunk o
     "Channeltype": "SIP",
     "ObjectName": "100",
     "ChanObjectType": "peer",
-    "IPaddress": "81.214.133.126",
+    "IPaddress": "1.1.1.1",
     "IPport": "1025",
     "Dynamic": "yes",
     "AutoForcerport": "no",
@@ -113,7 +113,7 @@ The response will contain all status information about extensions and siptrunk o
     "Channeltype": "SIP",
     "ObjectName": "101",
     "ChanObjectType": "peer",
-    "IPaddress": "81.214.133.126",
+    "IPaddress": "1.1.1.1",
     "IPport": "5062",
     "Dynamic": "yes",
     "AutoForcerport": "no",
@@ -131,7 +131,7 @@ The response will contain all status information about extensions and siptrunk o
     "Channeltype": "SIP",
     "ObjectName": "900000000000",
     "ChanObjectType": "peer",
-    "IPaddress": "85.111.18.68",
+    "IPaddress": "10.10.10.10",
     "IPport": "5060",
     "Dynamic": "no",
     "AutoForcerport": "no",
@@ -216,12 +216,12 @@ The response will contain SIP Extensions profile informations including users na
         "username": "900000000000",
         "type": "peer",
         "qualify": "yes",
-        "secret": "Pa1Si2Fi3K",
+        "secret": "strongpassword",
         "nat": "auto",
         "insecure": "port,invite",
-        "host": "85.111.18.68",
+        "host": "10.10.10.10",
         "fromuser": "900000000000",
-        "fromdomain": "85.111.18.68",
+        "fromdomain": "10.10.10.10",
         "dtmfmode": "rfc2833",
         "allow": "alaw",
         "context": "from-trunk-sip-900000000000"
@@ -267,7 +267,7 @@ The response example will be:
     "src": "02164440375",
     "dst": "s",
     "dcontext": "ivr-4",
-    "channel": "SIP\/902167080000-00000031",
+    "channel": "SIP\/902422277777-00000031",
     "dstchannel": "",
     "lastapp": "WaitExten",
     "lastdata": "10,",
@@ -284,14 +284,14 @@ The response example will be:
     "outbound_cnum": "",
     "outbound_cnam": "",
     "dst_cnam": "",
-    "did": "902167080000"
+    "did": "902422277777"
 }, {
     "calldate": "2015-12-05 15:26:49",
-    "clid": "\"05396830428\" <05396830428>",
-    "src": "05396830428",
+    "clid": "\"05396666666\" <05396666666>",
+    "src": "05396666666",
     "dst": "101",
     "dcontext": "from-did-direct",
-    "channel": "SIP\/902167080000-00000032",
+    "channel": "SIP\/902422277777-00000032",
     "dstchannel": "SIP\/101-00000033",
     "lastapp": "Dial",
     "lastdata": "SIP\/101,,tr",
@@ -302,20 +302,20 @@ The response example will be:
     "accountcode": "",
     "uniqueid": "1449322009.66",
     "userfield": "",
-    "recordingfile": "exten-101-05396830428-20151205-152659-1449322009.66.wav",
-    "cnum": "05396830428",
-    "cnam": "05396830428",
+    "recordingfile": "exten-101-05396666666-20151205-152659-1449322009.66.wav",
+    "cnum": "05396666666",
+    "cnam": "05396666666",
     "outbound_cnum": "",
     "outbound_cnam": "",
     "dst_cnam": "",
-    "did": "902167080000"
+    "did": "902422277777"
 }, {
     "calldate": "2015-12-05 19:57:13",
     "clid": "\"05075478515\" <05075478515>",
     "src": "05075478515",
     "dst": "s",
     "dcontext": "ivr-4",
-    "channel": "SIP\/902167080000-00000034",
+    "channel": "SIP\/902422277777-00000034",
     "dstchannel": "",
     "lastapp": "BackGround",
     "lastdata": "custom\/giris_santral",
@@ -332,11 +332,11 @@ The response example will be:
     "outbound_cnum": "",
     "outbound_cnam": "",
     "dst_cnam": "",
-    "did": "902167080000"
+    "did": "902422277777"
 }, {
     "calldate": "2015-12-07 14:18:20",
-    "clid": "\"05512434552\" <05512434552>",
-    "src": "05512434552",
+    "clid": "\"05512444444\" <05512444444>",
+    "src": "05512444444",
     "dst": "100",
     "dcontext": "from-internal",
     "channel": "Local\/100@from-queue-00000008;2",
@@ -351,8 +351,8 @@ The response example will be:
     "uniqueid": "1449490700.71",
     "userfield": "",
     "recordingfile": "",
-    "cnum": "05512434552",
-    "cnam": "05512434552",
+    "cnum": "05512444444",
+    "cnam": "05512444444",
     "outbound_cnum": "",
     "outbound_cnam": "",
     "dst_cnam": "",
@@ -370,16 +370,16 @@ The response example will be:
 This function let you download wave file from PBX central to listen to your client, this is helpful for helpdesk services and let you learn more about customer what customer needs from help desk to give good and useful information ... etc. in this case this requred two paramter based on CDR Report json response that include two important fields **wavname** and **calldate** this two fields will combinate it in one param called **name** example:
 
 ```
-wavname      : "out-05355620760-101-20151208-102449-1449563089.106.wav"
+wavname      : "out-05333333333-101-20151208-102449-1449563089.106.wav"
 calldate     : "2015/12/08"
 ```
 The `name` will be like that:
 ```
-name         : "/2015/12/08/out-05355620760-101-20151208-102449-1449563089.106.wav"
+name         : "/2015/12/08/out-05333333333-101-20151208-102449-1449563089.106.wav"
 ```
 name parameter represents filename director that stored in Elastix Central under main director `/var/spool/asterisk/monitor`, The response if file found as:
 ```
-Content-Disposition: attachment; filename=out-05355620760-101-20151208-102449-1449563089.106.wav
+Content-Disposition: attachment; filename=out-05333333333-101-20151208-102449-1449563089.106.wav
 Content-Length: 4029223
 Content-Type: application/octet-stream;
 ```
@@ -450,10 +450,10 @@ This function is awesome to check current live calls, Asterisk does not give you
 Channel              Location             State   Application(Data)             
 Local/2002@from-queu s@macro-dial-one:43  Up      Dial(SIP/2002,15,trM(auto-blkv
 Local/2002@from-queu 0001@from-queue:1    Up      AppQueue((Outgoing Line))     
-SIP/5000-00001186    s@macro-dialout-trun Ring    Dial(SIP/908504304040/05346782
+SIP/5000-00001186    s@macro-dialout-trun Ring    Dial(SIP/908500000000/05346782
 SIP/2007-00001185    s@macro-dial-one:1   Up      AppDial((Outgoing Line))      
-SIP/902422277201-000 0001@ext-queues:40   Up      Queue(0001,t,,,,,,,,)         
-SIP/908504304040-000 05346782695@from-tru Down    AppDial((Outgoing Line))      
+SIP/902422277777-000 0001@ext-queues:40   Up      Queue(0001,t,,,,,,,,)         
+SIP/908500000000-000 05346782695@from-tru Down    AppDial((Outgoing Line))      
 6 active channels
 3 active calls
 12235 calls processed
@@ -500,7 +500,7 @@ The response example as json:
     "PeerAccount": "",
     "BridgedTo": "(None)"
 }, {
-    "Channel": "SIP\/902422277201-000",
+    "Channel": "SIP\/902422277777-000",
     "Context": "ext-queues",
     "Extension": "0001",
     "Prio": "40",
@@ -513,14 +513,14 @@ The response example as json:
     "PeerAccount": "",
     "BridgedTo": "(None)"
 }, {
-    "Channel": "SIP\/902422277201-000",
+    "Channel": "SIP\/902422277777-000",
     "Context": "ext-queues",
     "Extension": "0001",
     "Prio": "40",
     "State": "Up",
     "Application": "Queue",
     "Data": "0001,t,,,,,,,,",
-    "CallerID": "05323935510",
+    "CallerID": "05559991111",
     "Duration": "00:02:19",
     "Accountcode": "",
     "PeerAccount": "",
@@ -546,7 +546,7 @@ The response example as json:
     "State": "Up",
     "Application": "Dial",
     "Data": "SIP\/2008,,trM(auto-blkvm)",
-    "CallerID": "05323935510",
+    "CallerID": "05559991111",
     "Duration": "00:01:13",
     "Accountcode": "",
     "PeerAccount": "",
@@ -579,7 +579,7 @@ This function has required parameters for **insertion** and **updating**:
 ```
 name		: "100"
 deny		: "0.0.0.0\/0.0.0.0"
-secret		: "Pasifik123"
+secret		: "strongpassword"
 dtmfmode	: "rfc2833"
 canreinvite	: "no"
 context		: "from-internal"
@@ -587,7 +587,7 @@ host		: "dynamic"
 trustrpid	: "yes"
 sendrpid	: "no"
 type		: "friend"
-nat		: "no"
+nat		    : "no"
 port		: "5060"
 qualify		: "yes"
 qualifyfreq	: "60"
@@ -600,7 +600,7 @@ pickupgroup	: ""
 dial		: "SIP\/104"
 mailbox		: "104@device"
 permit		: "0.0.0.0\/0.0.0.0"
-callerid	: "Tar\u0131k <104>"
+callerid	: "John <104>"
 callcounter	: "yes"
 faxdetect	: "no"
 account         : "100"
