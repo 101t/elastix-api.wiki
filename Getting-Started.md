@@ -5,7 +5,7 @@ This contains two main classes:
 1. Asterisk (Telephony Framework).
 2. Elastix (FreePBX, Web Control Panel of Asterisk).
 
-## Download and Installation:
+# Download and Installation:
 To download and install this repository in your Elastix server you need to `connect as ssh` then go to folder `/var/www/html`, then you can write:
 ```shell
 root@elastix# git clone https://github.com/tarek-aec/elastix-api.git
@@ -37,13 +37,13 @@ class APICommand
 
 }
 ```
-## Base URL:
+# Base URL:
 Project URL will be located in server side under folder `/var/www/html` beside elastix php project, the base url will be based on your IP server + `/api/api.php`, remember that Elastix web project has self signed ssl certificate this may cause verification error in your implementation code.
 ```
 https://<your_server_ip>:443/api/api.php
 ```
 
-## Tutorial Implementations:
+# Tutorial Implementations:
 In this api tutorial we are using request **GET/POST/HEAD** methods to manipulate with Asterisk/Elastix using many methods `elastix nd asterisk commands`, also we connect with mysql database to make some modification, mostly we receive json response as data content type. 
 
 [Let's generate](https://www.lastpass.com/password-generator) any 50 random chars and numbers for key to be used in `Authorization` this will be passed in HTTP Header as key token to be authorized to connect to this api, in this case let's be `kJBJzUqZ2W9THvW9vrFTEzXN7NNfDv9XyzENAn7teWDsZCcYHj`, then HTTP Header will be like:
@@ -68,12 +68,12 @@ This project covers important functions:
 * Follow Me Extension Management (Create, Read, Update, Delete)
 
 
-### Get Authentication:
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=auth
-Content-Type: application/x-www-form-urlencoded
-Response: application/json
+## Get Authentication:
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=auth<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/json
 ```json
 {
     "lordword": "YWRtaW46MTIzNDU2"
@@ -81,39 +81,43 @@ Response: application/json
 ```
 This response is username & password encoded as base64 after decode will get username:password of Elastix Server in this case is 'admin:123456'.
 
-### Get SIP Peers:
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=sippeers
-Content-Type: application/x-www-form-urlencoded
-Response: application/json
+## Get SIP Peers:
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=sippeers<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/json
+
 The response will contain all status information about extensions and siptrunk of PBX, this function is useful to check if online/offline for internal IP Phone devices.
 
-### Get SIP Extensions
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=sipextensions
-Content-Type: application/x-www-form-urlencoded
-Response: application/json
+## Get SIP Extensions
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=sipextensions<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/json
+
 The response will contain SIP Extensions profile informations including users name username and password for every connected device in PBX, it is useful to check profile info.
 
-### Check System Resources
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=systemresources
-Content-Type: application/x-www-form-urlencoded
-Response: application/json
+## Check System Resources
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=systemresources<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/json
+
 Actually it is not related to PBX but it is related to check system live
 ```json
 {"datetime":"11:55:42 up  3:25","users":"5","usage":"0.19, 0.19, 0.25"}
 ```
 
-### Get CDR Report
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=cdrreport
-Content-Type: application/x-www-form-urlencoded
-Response: application/json
+## Get CDR Report
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=cdrreport<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/json
+
 I think it is the most important part of this repo is CDR report to get all call history that stored in MySQL in Asterisk database including the internal and external calls, and also call state (ALL, ANSWERED, BUSY, FAILED, NO ANSWER)
 When implement this function no parameter is required but this query may could be customized with short filter parameters to get CDR report by range date or by call state, the request parameters:
 ```
@@ -126,19 +130,20 @@ limit 		: 	100 <integer>
 recordings 	: 	all, only, without
 ```
 
-### Get *.wav files
-HTTP Method: POST
-Authorization Head: required
-URL: https://<your_server_ip>:443/api/api.php?cmd=getwavfile&name=THE_FILE_NAME
-Content-Type: application/x-www-form-urlencoded
-Response: application/octet-stream
+## Get *.wav files
+**HTTP Method:** POST<br>
+**Authorization Head:** required<br>
+**URL:** https://<your_server_ip>:443/api/api.php?cmd=getwavfile&name=THE_FILE_NAME<br>
+**Content-Type:** application/x-www-form-urlencoded<br>
+**Response:** application/octet-stream
+
 This function let you download wave file from PBX central to listen to your client, this is helpful for helpdesk services and let you learn more about customer what customer needs from help desk to give good and useful information ... etc. in this case this requred two paramter based on CDR Report json response that include two important fields **wavname** and **calldate** this two fields will combinate it in one param called **name** example:
 
 ```
 wavname      : "out-05355620760-101-20151208-102449-1449563089.106.wav"
 calldate     : "2015/12/08"
 ```
-The resule will be like that:
+The `name` will be like that:
 ```
 name         : "/2015/12/08/out-05355620760-101-20151208-102449-1449563089.106.wav"
 ```
