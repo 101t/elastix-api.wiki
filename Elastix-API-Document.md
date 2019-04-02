@@ -1,5 +1,5 @@
 # Elastix API
-Welcome to elastix-api repository, it is API provider will be included inside Elastix Server, it is written in **PHP4 no dependency required** because it is based on elastix available dependency, some external libraries included such as json_encode and parse_ini because php4 version didn't provide it, this project cover some important functions of Elastix to build your own CRM system, or to take control on your PBX using external dashboard, it may also to control many PBX system you have installed on your Data Center, and more.
+Welcome to elastix-api repository, it is API provider will be included inside Elastix Server, it is written in **PHP4 no dependency required** because it is based on Elastix available dependency, some external libraries included such as json_encode and parse_ini because php4 version didn't provide it, this project cover some important functions of Elastix to build your own CRM system, or to take control on your PBX using external dashboard, it may also to control many PBX systems you have installed on your Data Center, and more.
 
 This contains two main classes:
 1. Asterisk (Telephony Framework).
@@ -38,15 +38,15 @@ class APICommand
 }
 ```
 # Base URL:
-Project URL will be located in server side under folder `/var/www/html` beside elastix php project, the base url will be based on your IP server + `/api/api.php`, remember that Elastix web project has self signed ssl certificate this may cause verification error in your implementation code.
+Project URL will be located in server-side under the folder `/var/www/html` beside elastix php project, the base URL will be based on your IP server + `/api/api.php`, remember that Elastix web project has self-signed SSL certificate this may cause verification error in your implementation code.
 ```
 https://<your_server_ip>:443/api/api.php
 ```
 
 # Tutorial Implementations:
-In this api tutorial we are using request **GET/POST/HEAD** methods to manipulate with Asterisk/Elastix using many methods `elastix nd asterisk commands`, also we connect with mysql database to make some modification, mostly we receive json response as data content type. 
+In this API tutorial we are using request **GET/POST/HEAD** methods to manipulate with Asterisk/Elastix using many methods `elastix nd asterisk commands`, also we connect with MySQL database to make some modification, mostly we receive JSON response as data content type. 
 
-[Let's generate](https://www.lastpass.com/password-generator) any 50 random chars and numbers for key to be used in `Authorization` this will be passed in HTTP Header as key token to be authorized to connect to this api, in this case let's be `kJBJzUqZ2W9THvW9vrFTEzXN7NNfDv9XyzENAn7teWDsZCcYHj`, then HTTP Header will be like:
+[Let's generate](https://www.lastpass.com/password-generator) any 50 random chars and numbers for the key to be used in `Authorization` this will be passed in HTTP Header as the key token to be authorized to connect to this API, in this case let's be `kJBJzUqZ2W9THvW9vrFTEzXN7NNfDv9XyzENAn7teWDsZCcYHj`, then HTTP Header will be like:
 
 ```
 POST /api/api.php HTTP/1.1
@@ -249,12 +249,12 @@ Actually it is not related to PBX but it is related to check system live
 **Response:** application/json
 
 I think it is the most important part of this repo is CDR report to get all call history that stored in MySQL in Asterisk database including the internal and external calls, and also call state (ALL, ANSWERED, BUSY, FAILED, NO ANSWER)
-When implement this function no parameter is required but this query may could be customized with short filter parameters to get CDR report by range date or by call state, the request parameters:
+When implementing this function no parameter is required but this query could be customized with short filter parameters to get CDR report by range date or by call state, the request parameters:
 ```
-startdate 	: 	2017-12-05 00:00:00
-enddate 	: 	2017-12-07 23:59:59
-fieldname 	: 	src, dst, channel, dstchannel, accountcode
-fieldpattern    : 	<any>
+start_date 	: 	2017-12-05 00:00:00
+end_date 	: 	2017-12-07 23:59:59
+field_name 	: 	src, dst, channel, dstchannel, accountcode
+field_pattern    : 	<any>
 status 		: 	ALL, ANSWERED, BUSY, FAILED, NO ANSWER
 limit 		: 	100 <integer>
 recordings 	: 	all, only, without
