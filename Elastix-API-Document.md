@@ -1,11 +1,31 @@
 # Elastix API
+
+## Table Of Contents
+* [Introduction](#introduction)
+    * [Download and Installation](#download-and-installation)
+    * [Base URL](#base-url)
+* [API Implementation](#api-implementation)
+    * [Get Authentication](#get-authentication)
+    * [Get SIP Peers](#get-sip-peers)
+    * [Get SIP Extensions](#get-sip-extensions)
+    * [Check System Resources](#check-system-resources)
+    * [Get CDR Report](#get-cdr-report)
+    * [Get \*.wav files](#get-wav-files)
+    * [Get Hard Driver State](#get-hard-driver-state)
+    * [Check IPTable Status](#check-iptable-status)
+    * [Get Active Call (Live Calls)](#get-active-call-live-calls)
+    * [SIP Trunk / Extension Management (Create, Read, Update, Delete)](#sip-trunk--extension-management-create-read-update-delete)
+    * [Follow Me Extension Management (Create, Read, Update, Delete)](#follow-me-extension-management-create-read-update-delete)
+
+# Introduction
+
 Welcome to elastix-api repository, it is API provider will be included inside Elastix Server, it is written in **PHP4 no dependency required** because it is based on Elastix available dependency, some external libraries included such as json_encode and parse_ini because php4 version didn't provide it, this project cover some important functions of Elastix to build your own CRM system, or to take control on your PBX using external dashboard, it may also to control many PBX systems you have installed on your Data Center, and more.
 
 This contains two main classes:
 1. Asterisk (Telephony Framework).
 2. Elastix (FreePBX, Web Control Panel of Asterisk).
 
-# Download and Installation:
+## Download and Installation:
 To download and install this repository in your Elastix server you need to `connect as ssh` then go to folder `/var/www/html`, then you can write:
 ```shell
 root@elastix# git clone https://github.com/tarek-aec/elastix-api.git
@@ -37,13 +57,13 @@ class APICommand
 
 }
 ```
-# Base URL:
+## Base URL:
 Project URL will be located in server-side under the folder `/var/www/html` beside elastix php project, the base URL will be based on your IP server + `/api/api.php`, remember that Elastix web project has self-signed SSL certificate this may cause verification error in your implementation code.
 ```
 https://<your_server_ip>:443/api/api.php
 ```
 
-# Tutorial Implementations:
+# API Implementation:
 In this API tutorial we are using request **GET/POST/HEAD** methods to manipulate with Asterisk/Elastix using many methods `elastix nd asterisk commands`, also we connect with MySQL database to make some modification, mostly we receive JSON response as data content type. 
 
 [Let's generate](https://www.lastpass.com/password-generator) any 50 random chars and numbers for the key to be used in `Authorization` this will be passed in HTTP Header as the key token to be authorized to connect to this API, in this case let's be `kJBJzUqZ2W9THvW9vrFTEzXN7NNfDv9XyzENAn7teWDsZCcYHj`, then HTTP Header will be like:
@@ -60,7 +80,7 @@ This project covers important functions:
 * Get SIP Extensions
 * Check System Resources
 * Get CDR Report
-* Get *.wav files
+* Get \*.wav files
 * Get Hard Driver State
 * Check IPTable Status
 * Get Active Call (Live Calls)
